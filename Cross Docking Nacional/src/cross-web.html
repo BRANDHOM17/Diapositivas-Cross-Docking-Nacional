@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Cross Docking Nacional · ZONALOGISTIK</title>
+<style>
+:root{--red:#db1327;--hot:#ff6673;--black:#121216;--gray:#222228;--paper:#f4f1ec;--gutter:clamp(1rem,5vw,5rem);--face:Arial,Helvetica,sans-serif;--mono:Consolas,"Courier New",monospace}
+*{box-sizing:border-box}html{scrollbar-gutter:stable}body{margin:0;background:var(--black);color:#fff;font-family:var(--face)}button{font:inherit;cursor:pointer}button:disabled{cursor:default}button:focus-visible,summary:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid #478dff;outline-offset:5px}img{display:block;max-width:100%}button,a{-webkit-tap-highlight-color:transparent}
+.app{max-width:1920px;min-height:100svh;margin:auto;display:grid;grid-template-rows:auto 1fr auto}.bar,.controls{z-index:2;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem var(--gutter);background:#15151a;color:#f4f2f2}.bar{border-bottom:1px solid #37373d}.brand{font-size:.9rem;font-weight:900;letter-spacing:.09em;white-space:nowrap}.brand b{color:var(--hot)}.brand i{width:1.6em;height:.35em;margin-right:.55em;display:inline-block;background:var(--red);vertical-align:.19em}.tools,.paging{display:flex;gap:.52rem;align-items:center}.utility,.nav{min-height:42px;border:1px solid #45454d;border-radius:4px;background:#222228;color:#fff;padding:.5rem .85rem}.utility:hover,.nav:hover{background:#36363e}.nav.primary{background:#bf1022;border-color:#bf1022;font-weight:700}.nav.primary:hover{background:#a8081a}.nav:disabled{opacity:.42}.controls{border-top:1px solid #37373d;position:sticky;bottom:0}.progress-side{display:flex;align-items:center;gap:.9rem;flex:1;max-width:490px}.counter{font:700 .85rem var(--mono);white-space:nowrap}.track{width:100%;height:4px;background:#43434a;overflow:hidden}.track span{display:block;height:100%;transform-origin:left;background:var(--hot);transition:width .32s ease}
+.stage{--fg:#141417;--dim:#4d4d54;--key:#b80d20;--edge:#d8d3cb;--bg:var(--paper);--panel:#fff;position:relative;isolation:isolate;display:flex;flex-direction:column;min-width:0;padding:clamp(1.2rem,3vw,3rem) var(--gutter);background:var(--bg);color:var(--fg)}.stage.dark{--fg:#fff;--dim:#c7c6cc;--key:var(--hot);--edge:#44444d;--bg:#141419;--panel:#25252c}.stage.enter{animation:arrive .36s cubic-bezier(.17,.84,.3,1) both}@keyframes arrive{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.chapter{font:700 .78rem var(--mono);letter-spacing:.13em;color:var(--key);text-transform:uppercase;margin:0 0 .7rem;display:flex;align-items:center;gap:.75rem}.chapter:before{content:"";display:block;background:var(--red);height:.22rem;width:1.8rem}.title{font-size:clamp(2.1rem,5vw,5.45rem);line-height:.99;letter-spacing:-.065em;margin:0;font-weight:900;text-wrap:balance}.intro{font-size:clamp(1.03rem,1.8vw,1.55rem);line-height:1.35;color:var(--dim);margin:.9rem 0 1.35rem;max-width:57ch}.scene-body{margin-block:auto;min-width:0}
+.cover{background:#101014 center right/cover no-repeat;min-height:66vh;justify-content:center}.cover .chapter{color:#ffd7da}.cover .title{font-size:clamp(2.75rem,7.2vw,8.2rem);color:white;line-height:.89;max-width:16ch;text-wrap:initial}.cover .intro{font-weight:700;color:#fff;margin-top:1.6rem}.cover-copy{max-width:61rem}.hero-cta{color:#fff;background:#bd1021;border:0;border-radius:4px;font-weight:750;padding:.9rem 1.25rem;margin-top:.35rem}.hero-cta:hover{background:#a3091a}.title[tabindex="-1"]:focus{outline:none}
+.split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(1.2rem,4vw,4.3rem);align-items:center}.split.portrait{grid-template-columns:minmax(0,.8fr) minmax(0,1.1fr)}.media{margin:0;display:grid;gap:.55rem;min-width:0}.shot{position:relative;display:grid;place-items:center;width:100%;min-width:0;border:1px solid var(--edge);background:var(--panel);padding:0;overflow:hidden;border-radius:7px}.shot img{height:auto;width:100%;max-height:min(51vh,550px);object-fit:contain}.portrait .shot img{height:min(48vh,490px);width:auto;max-width:100%}.shot>span{position:absolute;right:.65rem;bottom:.65rem;background:#17171c;color:#fff;border:1px solid #53535b;padding:.38rem .67rem;border-radius:3px;font-size:.8rem;font-weight:700;box-shadow:0 3px 12px #0003}.shot:hover>span{background:#b70e20;border-color:#b70e20}.media figcaption{font-size:.8rem;color:var(--dim);line-height:1.35}.briefs{display:grid;align-content:center}.brief{padding:.67rem 0 .77rem;border-top:1px solid var(--edge)}.brief h3,.rows strong{margin:0;font-size:clamp(1.03rem,1.8vw,1.42rem);line-height:1.17}.brief p,.rows p{margin:.38rem 0 0;color:var(--dim);font-size:clamp(.95rem,1.45vw,1.19rem);line-height:1.35}
+.rows{display:grid;max-width:78rem}.rows details{border-top:1px solid var(--edge)}.rows details:last-child{border-bottom:1px solid var(--edge)}.rows summary{padding:.84rem 2rem .84rem 0;list-style:none;cursor:pointer;position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1rem}.rows summary::-webkit-details-marker{display:none}.rows summary::after{content:"+";position:absolute;right:.18rem;color:var(--key);font:700 1.25rem var(--mono)}.rows details[open] summary::after{content:"−"}.rows details[open] .detail{animation:arrive .22s ease both}.detail{padding:0 1rem .9rem 0}.tag{font:.84rem var(--mono);color:var(--key);font-weight:700;white-space:nowrap}.badge{display:inline-block;vertical-align:middle;min-width:7.5rem;text-align:center;margin-right:.65rem;padding:.35rem .5rem;background:var(--chip);color:var(--chip-text,#17171a);font:700 .85rem var(--mono)}
+.route{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:0;list-style:none;padding:0}.route:before{content:"";height:3px;position:absolute;left:10%;right:10%;top:1.3rem;background:repeating-linear-gradient(90deg,#a7a7b2 0 15px,transparent 15px 25px);z-index:-1}.route button{background:transparent;color:var(--fg);padding:0 .15rem;border:0;display:grid;justify-items:center;gap:.72rem;text-align:center;width:100%;font-weight:700}.route button span{display:grid;place-items:center;border:2px solid #696973;background:#202027;border-radius:50%;height:2.7rem;width:2.7rem;font:700 .92rem var(--mono)}.route button[aria-pressed=true] span{background:var(--red);border-color:var(--hot);box-shadow:0 0 0 6px #db13272e}.route-code{display:block;color:var(--key);font:700 .83rem var(--mono);margin:.65rem 0 .4rem}.route-detail{margin:1.45rem auto 0;min-height:6.5rem;max-width:42rem;text-align:center;border-top:1px solid var(--edge)}.route-detail h3{margin:0;font-size:1.45rem}.route-detail p{color:var(--dim);margin:.45rem 0;line-height:1.4}
+.callout{border-left:4px solid var(--red);padding:.45rem .85rem;margin:.65rem 0 0;font-weight:700;color:var(--fg);line-height:1.35}.closing{background:linear-gradient(90deg,#121216e8,#121216aa) center/cover no-repeat}.closing .rows{max-width:68rem}
+dialog{border:1px solid #51515c;color:#fff;background:#1b1b21;border-radius:8px;padding:0;width:min(90vw,760px);max-height:88svh;box-shadow:0 20px 80px #0009;overflow:auto}dialog::backdrop{background:#040408b8;backdrop-filter:blur(8px)}dialog[open]{animation:arrive .22s ease both}.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.2rem;border-bottom:1px solid #45454d}.dialog-head h2{font-size:1.2rem;margin:0}.dialog-body{padding:1rem 1.2rem}.chapter-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.42rem}.chapter-links button{color:#fff;text-align:left;background:#292930;border:1px solid #45454d;padding:.66rem .7rem;border-radius:4px}.chapter-links button[aria-current=true]{border-color:var(--hot);color:#ffacb4}.chapter-links b{color:#ff8994;font:700 .8rem var(--mono);margin-right:.6rem}.notes p{line-height:1.5;color:#e5e2e5;margin:.3rem 0}.zoom{width:min(95vw,1150px)}.zoom img{margin:auto;max-width:100%;width:auto;max-height:72svh;object-fit:contain}.zoom[open] img{animation:focus-in .27s cubic-bezier(.17,.84,.3,1) both}@keyframes focus-in{from{opacity:0;transform:scale(.79)}to{opacity:1;transform:scale(1)}}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:720px){.bar,.controls{gap:.4rem}.brand{font-size:.75rem}.brand i{display:none}.tools,.paging{gap:.3rem}.utility,.nav{padding:.42rem .58rem;min-height:39px;font-size:.81rem}.nomobile{display:none}.intro{margin-bottom:1rem}.split,.split.portrait{grid-template-columns:1fr}.shot img,.portrait .shot img{max-height:46svh;height:auto}.route{gap:.23rem}.route button{font-size:.78rem}.route-detail{min-height:7rem}.chapter-links{grid-template-columns:1fr}.progress-side{gap:.55rem}.track{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Controles y transiciones del modo presentación */
+.bar{box-shadow:0 5px 20px #0003}.tools{flex-wrap:wrap;justify-content:flex-end}
+.utility,.nav,.hero-cta,.chapter-links button,.sim-action{position:relative;isolation:isolate;overflow:hidden;border-radius:9px;transition:transform .2s ease,background .2s ease,box-shadow .2s ease,border-color .2s ease}
+.utility::before,.nav::before,.hero-cta::before,.chapter-links button::before,.sim-action::before{content:"";position:absolute;z-index:-1;inset:-20%;transform:translateX(-105%) skewX(-22deg);background:linear-gradient(90deg,transparent,#fff3,transparent);pointer-events:none;transition:transform .53s cubic-bezier(.15,.8,.22,1)}
+:is(.utility,.nav,.hero-cta,.chapter-links button,.sim-action):hover:not(:disabled){transform:translateY(-2px);box-shadow:0 7px 18px #0004}
+:is(.utility,.nav,.hero-cta,.chapter-links button,.sim-action):hover:not(:disabled)::before{transform:translateX(105%) skewX(-22deg)}
+:is(.utility,.nav,.hero-cta,.chapter-links button,.sim-action):active:not(:disabled){transform:translateY(1px) scale(.98)}
+.nav span{display:inline-block;transition:transform .2s ease}.nav:hover span{transform:translateX(3px)}#prev:hover span{transform:translateX(-3px)}
+.utility.demo-jump{border-color:#91505a;background:#481922;color:#ffe5e8;font-weight:750}.utility.demo-jump:hover{background:#69212d}
+.cover-actions{display:flex;flex-wrap:wrap;gap:.65rem}.hero-cta.secondary{border:1px solid #f9d4d688;background:#1b1114df}
+.stage.enter{animation:none;--travel:28px;--sweep:105%}.stage.enter.backward{--travel:-28px;--sweep:-105%}
+.stage.enter :is(.chapter,.title,.intro,.cover-actions,.scene-body){animation:scene-arrive .49s cubic-bezier(.16,1,.3,1) both}
+.stage.enter .title{animation-delay:.035s}.stage.enter .intro{animation-delay:.075s}.stage.enter :is(.scene-body,.cover-actions){animation-delay:.11s}
+.stage.enter::after{content:"";position:absolute;z-index:3;pointer-events:none;inset:0;opacity:0;background:linear-gradient(110deg,transparent 12%,#4d06102c 33%,#ed152d75 49%,#ff5265b0 51%,#870f2430 59%,transparent 76%);animation:dock-sweep .62s cubic-bezier(.2,.74,.34,1) both}
+@keyframes scene-arrive{from{opacity:0;transform:translateX(var(--travel)) scale(.987);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes dock-sweep{from{opacity:.85;transform:translateX(calc(0% - var(--sweep)))}to{opacity:0;transform:translateX(var(--sweep))}}
+.stage{overflow:clip}
+.brief{border-left:3px solid transparent;padding-left:.78rem;transition:background .2s ease,border-color .2s ease}.brief:hover{background:var(--panel);border-left-color:var(--red)}
+.shot{border-radius:13px;transition:border-color .24s ease,box-shadow .24s ease}.shot img{transition:transform .28s ease}.shot:hover{border-color:var(--red);box-shadow:0 12px 40px #08080b36}.shot:hover img{transform:scale(1.018)}
+.shot>span{border-radius:30px;padding:.48rem .9rem;transition:transform .24s ease,background .24s ease}.shot:hover>span{transform:translateY(-3px)}
+.rows{gap:.58rem}.rows details,.rows details:last-child{border:1px solid var(--edge);border-radius:12px;background:var(--panel);overflow:hidden;transition:border-color .22s ease,box-shadow .22s ease}
+.rows details:hover{border-color:var(--key)}.rows details[open]{border-color:var(--key);box-shadow:inset 4px 0 var(--red),0 4px 15px #0001}
+.rows summary{padding:.76rem .92rem;grid-template-columns:2.1rem minmax(0,1fr) auto 1.67rem;gap:clamp(.45rem,1.4vw,1rem)}
+.rows summary::after,.rows details[open] summary::after{content:"";display:block;width:1.65rem;height:1.65rem;right:.9rem;background:var(--panel);border:1px solid var(--edge);border-radius:50%;top:50%;transform:translateY(-50%)}
+.rows summary::after{content:"+";display:grid;place-items:center;transition:transform .23s ease,background .23s ease,color .23s ease}
+.rows details[open] summary::after{content:"−";color:white;background:#b80d20;border-color:#b80d20;transform:translateY(-50%) rotate(180deg)}
+.row-key{display:grid;place-items:center;min-height:2.04rem;background:var(--bg);border:1px solid var(--edge);border-radius:7px;color:var(--key);font:700 .76rem var(--mono)}
+.rows .tag{white-space:normal;text-align:right}.rows .detail{padding:0 1.05rem 1rem 4rem}.rows .detail p{margin:0}.rows details[open] .detail{animation:detail-pop .33s cubic-bezier(.16,1,.3,1) both}
+@keyframes detail-pop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.route button span{transition:transform .3s ease,background .3s ease,box-shadow .3s ease}.route button:hover span{transform:translateY(-4px)}.route button[aria-pressed=true] span{transform:scale(1.12)}.route-detail>*{animation:detail-pop .32s ease both}
+
+
+.sim-alert .dialog-head{border-left:5px solid #f6aa31}.sim-alert ul{list-style:none;padding:0;display:grid;gap:.45rem;max-height:38svh;overflow:auto;margin:0}.sim-alert li button{width:100%;display:flex;align-items:center;gap:.6rem;text-align:left}.sim-alert li b{min-width:2.22rem;color:#965700;font:700 .78rem var(--mono)}.sim-alert li span{margin-left:auto;color:#965700}.sim-alert p{margin:.1rem 0 .8rem;color:#5b4231}
+
+/* Blanco, negro, amarillo y rojo de la plantilla de Zona Logística */
+:root{--red:#ce0715;--hot:#ce0715;--gold:#ffb000;--black:#141414;--paper:#f4f1ec;--warm-line:#e4ded6}
+body{background:#fff;color:var(--black)}.bar,.controls{background:#fff;color:var(--black);border-color:var(--warm-line)}.bar{box-shadow:none}.controls{background:#fffefb;box-shadow:0 -5px 16px #2a1d1309}.brand img{width:clamp(7.6rem,13vw,12.5rem);height:auto}.track{background:var(--paper)}.track span{background:linear-gradient(90deg,var(--gold) 0 78%,var(--red) 100%)}.counter{color:#39342e}
+.stage,.stage.dark{--fg:#141414;--dim:#4c4743;--key:#ac0714;--edge:var(--warm-line);--bg:#fff;--panel:var(--paper)}.stage:not(.cover){background:linear-gradient(180deg,#fff 0%,#fff 72%,#f8f5f0 100%)}
+.chapter:before{background:var(--gold)}.stage.enter::after{background:linear-gradient(110deg,transparent 15%,#ffb00022 35%,#ffb00094 49%,#ffd575a0 51%,#d6091b40 59%,transparent 77%)}
+.stage.cover{background:#fff;min-height:66vh}.stage.cover::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(113deg,#fff 0 59%,#ffb000 59.1% 61%,transparent 61.1%),var(--cover-photo) right center/auto 100% no-repeat}.cover .chapter{color:var(--key)}.cover .title{color:var(--black);font-size:clamp(2.5rem,6.1vw,7.15rem)}.cover .intro{color:#37312c}.cover-copy{max-width:56%}.hero-cta.secondary{border-color:#cfbfa5;background:var(--paper);color:#201a13}.hero-cta.secondary:hover{background:#ffe6a4}
+.utility,.nav,.sim-action{background:#fff;color:#201a13;border-color:#dad1c5}.utility:hover,.nav:hover,.sim-action:hover{background:#f5eee3}.utility.demo-jump{background:#ffedbc;color:#463000;border-color:#e4ab30}.utility.demo-jump:hover{background:#ffe093}.nav.primary,.sim-action.positive,.sim-send{background:#a90717;color:#fff;border-color:#a90717}.sim-action.positive:hover{background:#830612}
+.route:before{background:repeating-linear-gradient(90deg,#c9a55a 0 15px,transparent 15px 25px)}.route button span{background:#fff4d7;color:#463200;border-color:#e0b85d}.route button[aria-pressed=true] span{background:#a90717;color:#fff;border-color:#a90717}.route-detail{padding-bottom:.75rem;border-radius:10px;background:#f7f3ee}
+dialog{background:#fff;color:#1b1714;border-color:#d8cec0}dialog::backdrop{background:#25170f80}.dialog-head{background:var(--paper);border-color:var(--warm-line)}.chapter-links button{background:#fff;color:#231e19;border-color:var(--warm-line)}.chapter-links button:hover{background:var(--paper)}.chapter-links button[aria-current=true]{border-color:#b90715;background:#fef2f3;color:#a90717}.chapter-links b{color:#a90717}.notes p{color:#4c4743}
+.form-visuals{display:grid;gap:.65rem}.form-visuals .shot{background:#fff}.form-visuals .shot img{max-height:min(30svh,295px)}
+
+@media(max-width:760px){.cover-copy{max-width:100%}.stage.cover{justify-content:flex-start;min-height:max(30rem,66vh)}.stage.cover::before{background:linear-gradient(169deg,#fff 0 65%,#ffb000 65.2% 67%,transparent 67.2%),var(--cover-photo) bottom right/100% auto no-repeat}.cover .title{max-width:14ch}}
+__BOOK_CSS__
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="bar">
+    <span class="brand" id="brand-logo"></span>
+    <div class="tools">
+      <button class="utility demo-jump" data-demo-jump type="button">▸ Simulador</button>
+      <button class="utility" id="index-button" type="button">Índice</button>
+      <button class="utility" id="notes-button" type="button">Notas</button>
+      <button class="utility nomobile" id="full-button" type="button">Pantalla completa</button>
+    </div>
+  </header>
+  <main id="stage" class="stage" aria-labelledby="scene-title"></main>
+  <footer class="controls">
+    <div class="progress-side">
+      <span class="counter" id="counter" aria-live="polite"></span>
+      <div class="track" role="progressbar" aria-label="Progreso de la presentación" aria-valuemin="1" id="progress"><span></span></div>
+    </div>
+    <nav class="paging" aria-label="Navegación de la presentación">
+      <button class="nav" id="prev" type="button"><span aria-hidden="true">←</span> Anterior</button>
+      <button class="nav primary" id="next" type="button">Siguiente <span aria-hidden="true">→</span></button>
+    </nav>
+  </footer>
+</div>
+<dialog id="index" aria-labelledby="index-title">
+  <div class="dialog-head"><h2 id="index-title">Índice</h2><button class="utility" data-close type="button">Cerrar</button></div>
+  <nav class="dialog-body chapter-links" aria-label="Diapositivas"></nav>
+</dialog>
+<dialog id="notes" class="notes" aria-labelledby="notes-title">
+  <div class="dialog-head"><h2 id="notes-title">Notas para presentar</h2><button class="utility" data-close type="button">Cerrar</button></div>
+  <div class="dialog-body"><p id="notes-content"></p></div>
+</dialog>
+<dialog id="zoom" class="zoom" aria-labelledby="zoom-title">
+  <div class="dialog-head"><h2 id="zoom-title">Captura ampliada</h2><button class="utility" data-close type="button">Cerrar</button></div>
+  <div class="dialog-body"><img id="zoom-image" alt=""></div>
+</dialog>
+<dialog id="sim-alert" class="sim-alert book-alert" aria-labelledby="sim-alert-title">
+  <div class="dialog-head"><h2 id="sim-alert-title">Falta información para enviar</h2><button class="utility" data-close type="button">Cerrar</button></div>
+  <div class="dialog-body">
+    <p>La casilla ENVIAR se desmarcó. Selecciona un campo para corregirlo en la fila.</p>
+    <ul id="sim-missing-list"></ul>
+  </div>
+</dialog>
+<noscript>Activa JavaScript para recorrer esta presentación interactiva.</noscript>
+<script>
+const images = __EMBEDDED_IMAGES__;
+const brief = (title, description) => `<div class="brief"><h3>${title}</h3><p>${description}</p></div>`;
+const briefs = (...items) => `<div class="briefs">${items.map(item => brief(...item)).join('')}</div>`;
+const detailRows = items => '<div class="rows">'+items.map(([title, text, tag], i) => `<details name="scene-details"${i===0?' open':''}><summary><span class="row-key" aria-hidden="true">${String(i+1).padStart(2,'0')}</span><strong>${title}</strong>${tag?'<span class="tag">'+tag+'</span>':'<span aria-hidden="true"></span>'}</summary><div class="detail"><p>${text}</p></div></details>`).join('')+'</div>';
+const screenshot = (asset, alt, caption, zoom = asset) => `<figure class="media"><button type="button" class="shot" data-zoom="${zoom}" aria-label="Ampliar: ${alt}"><img src="${images[asset]}" alt="${alt}"><span aria-hidden="true">+ Ampliar</span></button>${caption?'<figcaption>'+caption+'</figcaption>':''}</figure>`;
+const split = (media, copy, portrait = false) => `<div class="split${portrait?' portrait':''}">${media}${copy}</div>`;
+const sections = { route:'Recorrido', dispatch:'Despacho', follow:'Seguimiento', trace:'Trazabilidad', close:'Demostración' };
+const routeStops = [
+  ['Ingreso','Formulario / Excel','El formulario o un Excel masivo lleva la solicitud a la matriz.'],
+  ['Bodega de origen','PQ80','El sistema asigna el número e incorpora la solicitud a la bodega de origen.'],
+  ['Bodega enlace','PQ80-1','Al validar ENVIAR, el traslado crea una fila con huella. La bodega enlace registra su llegada y su despacho.'],
+  ['Entrega final','Fecha real','La bodega que despacha al cliente registra la fecha real. El estado pasa a Entregado.']
+];
+const scenes = [
+  {title:'Cross Docking Nacional', intro:'El viaje de una solicitud', dark:true, cover:true, chapter:'Operación nacional', notes:'Abre con una idea: seguiremos la misma PQ a través de la operación. La escena del muelle es ilustrativa.', body:'<div class="cover-actions"><button class="hero-cta" data-go="1" type="button">Iniciar recorrido →</button><button class="hero-cta secondary" data-demo-jump type="button">Probar el simulador ▸</button></div>'},
+  {title:'La solicitud empieza en el formulario', chapter:'Ingreso', intro:'Desde la hoja, abre Nueva Solicitud › Abrir formulario.', notes:'Muestra la portada del formulario real y los campos de la primera página. Los recortes se tomaron con los campos vacíos. El asterisco señala las preguntas obligatorias.', body:split('<div class="form-visuals">'+screenshot('form_title','Portada de Solicitud servicios Cross Docking Nacional','Formulario real del proyecto.')+screenshot('form_contact','Campos obligatorios del solicitante','Datos del solicitante antes de elegir el servicio.')+'</div>',briefs(['Identifica al solicitante','Escribe el nombre completo y el correo corporativo.'],['Elige el tipo de solicitud','La opción que selecciones determina qué datos te pide el formulario en la siguiente sección.'],['Envía la solicitud completa','La respuesta llega a la matriz. El sistema asigna la PQ y crea la fila en la bodega de origen.']))},
+  {title:'El tipo de solicitud define los datos', chapter:'Ingreso', intro:'En la demo, el caso empieza como Recepción en bodega.', notes:'Relaciona el tipo de solicitud con la realidad operativa. Para una solicitud masiva se usa el archivo de carga. Las devoluciones llevan una PQ-D con un consecutivo aparte.', body:detailRows([['Recepción en bodega','La mercancía llega directamente a la bodega. El formulario pide los datos según el servicio elegido.'],['Recolección','La operación recoge la mercancía en la dirección de origen.'],['Descargue en bodega transitorio','La solicitud corresponde a una operación temporal en bodega.'],['Devolución','El retorno de mercancía, elementos operativos o documentos usa un número PQ-D.'],['Solicitud masiva','Carga el archivo con varias solicitudes. El sistema procesa cada registro del archivo.']])},
+  {title:'Una PQ, varias paradas', chapter:sections.route, dark:true, intro:'Selecciona una parada para seguir la carga y ver qué cambia.', notes:'Recorre las cuatro paradas. La PQ base une las filas de bodega. Las devoluciones reciben PQ-D y su propio consecutivo. Una entrega directa también puede salir desde la bodega de origen.', body:`<ol class="route">${routeStops.map(([label],i)=>`<li><button data-stop="${i}" type="button" aria-pressed="${i===0}"><span>0${i+1}</span>${label}</button></li>`).join('')}</ol><div class="route-detail" aria-live="polite"></div>`},
+  {title:'La fila que trabaja cada bodega', chapter:sections.dispatch, intro:'La pestaña reúne los datos de la solicitud y la gestión de esa parada.', notes:'La línea negra entre AE y AF separa lo que llega del formulario de lo que diligencia la bodega. Abre el acercamiento para señalar la columna BA.', body:split(screenshot('sheet','Casilla ENVIAR en la columna BA','BOD_TERRAFRANCO · columnas AZ a BB','send_zoom'),briefs(['Antes de la línea negra','El sistema carga los datos del formulario o del Excel masivo.'],['Después de la línea negra','La bodega registra recolección, llegada, verificación y despacho.'],['BA · ENVIAR','La casilla está entre la fecha real y la fecha estimada de entrega.']),true)},
+  {title:'Qué exige ENVIAR', chapter:sections.dispatch, dark:true, intro:'Abre cada grupo para ver los campos obligatorios.', notes:'Pasa por cada grupo. Modalidad, novedades y fecha real de entrega quedan fuera de esta validación. La copia aplica esta misma lista a la entrega directa.', body:detailRows([['Llegada','Fecha de llegada a la bodega.','AJ'],['Verificación','Unidades, peso y kg/volumen verificados.','AK–AM'],['Despacho','Fecha de salida, destino, tipo de despacho, aliado, placa o guía, forma de pago y costo.','AQ–AS, AU–AV, AX–AY'],['Según el caso','Si hay recolección, se exigen placa, manifiesto y costo de recolección. En consolidación, también se exige el manifiesto de despacho.','AF–AH / AW']])},
+  {title:'El aviso de datos faltantes', chapter:sections.dispatch, intro:'La alerta señala qué corregir y desmarca ENVIAR.', notes:'Amplía la captura. En el ejemplo faltan Unidades verificadas y Aliado. Si la fila ya viajó, el aviso explica que el destino conserva los datos anteriores hasta corregir y volver a marcar.', body:split(screenshot('missing','Aviso con unidades verificadas y aliado pendientes','Captura de ejemplo del aviso de envío.','missing_focus'),briefs(['Ir a la celda','El enlace Ir lleva al campo pendiente.'],['Seleccionar las celdas','La ventana agrupa los campos que faltan.'],['Reintentar','Completa los datos y vuelve a marcar ENVIAR.']))},
+  {title:'Traslado o entrega directa', chapter:sections.dispatch, intro:'El destino y el tipo de despacho deciden cómo continúa la carga.', notes:'El recuadro verde de un traslado confirma la bodega y la fila de destino. En una consolidación viaja el manifiesto. Cada bodega diligencia sus propios costos. Si se registra fecha real de entrega, ese dato tiene prioridad en el seguimiento.', body:split(screenshot('success','Aviso de envío exitoso y bodega de destino','Captura de ejemplo del aviso de envío.'),briefs(['Traslado entre bodegas','La siguiente bodega recibe una fila con huella y la misma PQ base.'],['Entrega directa','La bodega actual despacha al cliente. El estado pasa a En tránsito a entrega final.'],['Cierre','La fecha real de entrega completa el recorrido.']))},
+  {title:'Qué cambia el estado', chapter:sections.follow, dark:true, intro:'Cada estado responde a lo que se registra en la operación.', notes:'Si la solicitud requiere recolección, confirma placa, manifiesto y costo además de la fecha de llegada. Una bodega que recibe la mercancía también puede actualizar el estado del tramo anterior.', body:detailRows([['Registro inicial','Pendiente de recepción, recolección, descargue o devolución.'],['Llegada confirmada','En bodega origen o Bodega enlace, según la parada.'],['Despacho validado','En tránsito a bodega enlace o En tránsito a entrega final.'],['Recepción del enlace','Actualiza la bodega que recibe y el estado de la parada anterior.'],['Fecha real registrada','El estado pasa a Entregado. La fecha real tiene prioridad.']])},
+  {title:'Así se lee el semáforo', chapter:sections.follow, intro:'El color anticipa el vencimiento mientras la entrega sigue abierta.', notes:'Compara las tres filas de color en la captura. Las entregas sin fecha estimada tampoco se pintan. El panel Riesgo del buscador usa una ventana distinta de hasta cinco días.', body:split(screenshot('colors','Filas verdes, amarillas y rojas en Terrafranco','BOD_TERRAFRANCO · semáforos de la copia de pruebas'),'<div class="briefs">'+[['Verde','Faltan más de 4 días.','#cce4cd'],['Amarillo','Faltan 3 o 4 días.','#ffe29c'],['Rojo','Faltan 2 días o menos, o la fecha ya venció.','#c41e32','#fff'],['Sin color','Hay fecha real de entrega o falta la estimada.','#fff']].map(([c,t,f,ink])=>`<div class="brief"><h3><span class="badge" style="--chip:${f};--chip-text:${ink||'#17171a'}">${c}</span></h3><p>${t}</p></div>`).join('')+'</div>',true)},
+  {title:'Las fechas que actualizan el tablero', chapter:sections.follow, intro:'Cada cálculo responde a un dato distinto.', notes:'Explica la diferencia entre la alerta visual antes de entregar y el atraso medido después de entregar. Si falta una ruta en PROMESAS, puede faltar la fecha estimada.', body:detailRows([['Fecha estimada de entrega','Compromiso más días de la ruta en PROMESAS, más un día para recibir en origen.','BB'],['Días en bodega','Desde la llegada hasta la salida. Si la carga sigue en bodega, el contador se actualiza cada madrugada.','AP'],['Retraso de entrega','Con la fecha real registrada, muestra los días de atraso o 0 si llegó a tiempo.','BD']])},
+  {title:'Buscar una solicitud', chapter:sections.trace, dark:true, intro:'En Sheets, abre Trazabilidad › Buscar trazabilidad.', notes:'Puedes usar PQ100107 como ejemplo de la copia de pruebas. El buscador consulta el estado actual del índice. Admite búsquedas de remesas parciales y devuelve hasta 100 resultados.', body:split(screenshot('search','Campo PQ o remesa y botón Buscar','Captura del buscador de trazabilidad.'),briefs(['Qué escribir','Una PQ completa, solo el número o parte de una remesa.'],['Cómo buscar','Usa al menos 3 caracteres y pulsa Buscar o Enter.'],['Qué aparece','El recorrido y las tarjetas de resultados.']))},
+  {title:'El recorrido de una PQ', chapter:sections.trace, dark:true, intro:'Cada parada tiene una fecha y un estado. La parada activa aparece resaltada.', notes:'Usa Ampliar para señalar Cali y Buenaventura. La huella identifica otra fila operativa. La PQ base reúne ambas paradas.', body:split(screenshot('overview','Recorrido de la PQ100107 entre Cali y Buenaventura','Consulta en la copia de carga.','route'),briefs(['Cali','El tramo previo figura como Entregado bodega enlace.'],['Buenaventura','La parada resaltada muestra Pendiente recolección.'],['PQ base','La búsqueda reúne las huellas asociadas a un mismo recorrido.']))},
+  {title:'El detalle de una parada', chapter:sections.trace, intro:'La flecha de la tarjeta abre los datos de esa fila.', notes:'En el caso de ejemplo, la tarjeta muestra la huella de Buenaventura y sus datos operativos. En la entrega directa también puede aparecer el costo total y la utilidad de la solicitud.', body:split(screenshot('open_card','Tarjeta desplegada de la huella PQ100107-1','Resultado abierto en la copia de pruebas.'),detailRows([['Bodega y estado','La cabecera identifica la huella y el estado actual de la parada.'],['Datos de la gestión','La tarjeta muestra datos disponibles como remesas, llegada, despacho y días en bodega.'],['Costo y rentabilidad','En la parte inferior se ve el costo de la bodega y los indicadores disponibles para esa fila.']]),true)},
+  {title:'Cómo se actualiza la consulta', chapter:sections.trace, intro:'Las ediciones en bodega alimentan el índice. Las flechas recargan los paneles.', notes:'La flecha circular vuelve a leer los paneles. Los cambios operativos se realizan en la pestaña de bodega. Para una corrección masiva o un índice desactualizado, existe Cross Docking › Reconstruir trazabilidad.', body:split(screenshot('risk','Panel Riesgo con flecha circular de actualización','Panel Riesgo del buscador.','refresh'),briefs(['Actualizar paneles','La flecha circular recarga Entregadas, Últimas solicitudes y Riesgo.'],['Ver trazabilidad','Abre una tarjeta lateral y usa Ver trazabilidad para consultar esa PQ.'],['Actualizar la operación','Corrige en la pestaña de bodega. Si falta un obligatorio en un envío previo, completa el dato y vuelve a marcar ENVIAR.']),true)},
+  {title:'Registrar una remesa', chapter:sections.trace, intro:'El buscador permite asociar una remesa a una PQ que aún la admite.', notes:'Una PQ con remesa en cualquiera de sus paradas queda bloqueada para el registro. El sistema conserva el dato si el guardado se completa y falla el refresco del índice. En ese caso, muestra un aviso para reconstruirlo.', body:split(screenshot('remesa','Vista Registrar una remesa con caja de búsqueda','Modo Registrar remesa en la copia de pruebas.'),briefs(['Busca y abre la PQ','Entra a Registrar remesa, consulta la PQ y abre su tarjeta.'],['Completa el formulario','Nombre, cédula, tipo y número de remesa. El valor es obligatorio si es facturable.'],['Guarda el registro','El sistema actualiza las filas de la PQ y sus huellas que localiza en el índice.']))},
+  {title:'Cancelar PQ', chapter:sections.trace, dark:true, intro:'La interfaz tiene un modo de cancelación en vista de prueba.', notes:'La captura muestra una PQ y su huella. Explica por qué queda excluida si ya viajó. En una PQ elegible se muestra el aviso de prueba y el estado sigue igual. Volver al inicio regresa a la consulta.', body:split(screenshot('cancel','Pantalla Cancelar una solicitud con resultados','Modo Cancelar PQ en la copia de carga.'),briefs(['Abre el resultado','Pulsa Cancelar PQ, busca la solicitud y abre la tarjeta.'],['Cuándo se habilita','La interfaz habilita la PQ de origen cuando todavía carece de huellas en otras bodegas.'],['Qué ocurre hoy','La vista de prueba muestra un aviso y conserva el estado de la hoja.']),true)},
+  {title:'El recorrido en cuatro escenas', chapter:sections.close, dark:true, closing:true, intro:'Una PQ de prueba para explicar el proceso de principio a fin.', notes:'En una demostración en vivo, usa una fila de prueba. Pregunta al público qué campo falta, en qué bodega está la carga y dónde aparece el siguiente paso. Puedes volver a cualquier escena desde Índice.', body:detailRows([['Ingreso','Muestra la PQ en la matriz y en su bodega.','01'],['Validación','Abre la alerta y señala los campos obligatorios.','02'],['Traslado','Ubica la huella y explica el nuevo estado.','03'],['Consulta','Abre el recorrido y señala cuál es la parada activa.','04']])}
+];
+const demoIndex = scenes.length;
+scenes.push({
+  title:'Simulador del libro',
+  chapter:'Práctica interactiva',
+  intro:'Abre una PQ reciente en su pestaña. Consulta el registro o practica el despacho y la entrega sobre una copia local.',
+  dark:true,
+  demo:true,
+  notes:'Abre Registro de la copia para enseñar lo que ya estaba en las bodegas. Vuelve a Práctica y usa BA con la fila incompleta. El aviso te lleva a cada celda. Envía de bodega en bodega. En la última registra AZ y revisa BD. PQ310800 es la entrada más reciente. PQ310799 permite recorrer una ruta reciente con entrega.',
+  body:'<div id="simulator"></div>'
+});
+
+__BOOK_SCRIPT__
+
+const stage = document.querySelector('#stage');
+const previous = document.querySelector('#prev');
+const next = document.querySelector('#next');
+const indexDialog = document.querySelector('#index');
+const notesDialog = document.querySelector('#notes');
+const zoomDialog = document.querySelector('#zoom');
+const progress = document.querySelector('#progress');
+const full = document.querySelector('#full-button');
+let current = 0;
+let stop = 0;
+const pad = n => String(n).padStart(2,'0');
+
+function showStop(n) {
+  stop = n;
+  const [title, code, content] = routeStops[n];
+  stage.querySelectorAll('[data-stop]').forEach((button,i)=>button.setAttribute('aria-pressed',String(i===n)));
+  const card = stage.querySelector('.route-detail');
+  card.innerHTML = `<span class="route-code">${code}</span><h3>${title}</h3><p>${content}</p>`;
+}
+
+function render(n, focus = false) {
+  const backward = n<current;
+  current = Math.min(scenes.length - 1, Math.max(0,n));
+  const scene = scenes[current];
+  stage.className = 'stage'+(scene.dark?' dark':'')+(scene.cover?' cover':scene.closing?' closing':scene.demo?' sim-scene':'')+(backward?' backward':'');
+  stage.style.setProperty('--cover-photo',scene.cover?`url("${images.cover}")`:'none');
+  const title = scene.cover ? 'Cross Docking<br>Nacional' : scene.title;
+  const content = `<p class="chapter">${scene.chapter}</p><h1 class="title" id="scene-title" tabindex="-1">${title}</h1><p class="intro">${scene.intro}</p>`;
+  stage.innerHTML = scene.cover ? `<div class="cover-copy">${content}${scene.body}</div>` : `${content}<div class="scene-body">${scene.body}</div>`;
+  stage.getBoundingClientRect();
+  stage.classList.add('enter');
+  if(current===1) showStop(stop);
+  if(scene.demo) renderSimulation();
+  document.querySelector('#counter').textContent = `${pad(current+1)} / ${pad(scenes.length)}`;
+  progress.setAttribute('aria-valuenow',String(current+1));
+  progress.setAttribute('aria-valuemax',String(scenes.length));
+  progress.firstElementChild.style.width = `${100*(current+1)/scenes.length}%`;
+  previous.disabled = current===0;
+  next.disabled = current===scenes.length-1;
+  document.querySelector('#notes-content').textContent = scene.notes;
+  document.querySelectorAll('#index [data-go]').forEach(b=>b.setAttribute('aria-current',String(Number(b.dataset.go)===current)));
+  if(focus){window.scrollTo({top:0,behavior:'instant'});stage.querySelector('h1').focus({preventScroll:true})}
+}
+
+function go(n) {
+  const target = Math.min(scenes.length - 1, Math.max(0,n));
+  if(location.hash!==`#${target+1}`) location.hash=String(target+1);
+  if(target!==current) render(target,true);
+}
+
+function fromHash() {
+  const n = Number(location.hash.slice(1));
+  return Number.isInteger(n)&&n>=1&&n<=scenes.length ? n-1 : 0;
+}
+
+document.querySelector('.chapter-links').innerHTML=scenes.map((scene,i)=>`<button type="button" data-go="${i}"><b>${pad(i+1)}</b>${scene.title}</button>`).join('');
+document.querySelector('#brand-logo').innerHTML=`<img src="${images.brand}" alt="Zonalogistik">`;
+window.addEventListener('hashchange',()=>{const n=fromHash();if(n!==current)render(n,true)});
+previous.addEventListener('click',()=>go(current-1));
+next.addEventListener('click',()=>go(current+1));
+document.querySelector('#index-button').addEventListener('click',()=>indexDialog.showModal());
+document.querySelector('#notes-button').addEventListener('click',()=>notesDialog.showModal());
+document.addEventListener('click',event=>{
+  const target=event.target.closest('button');
+  if(!target)return;
+  if(target.hasAttribute('data-close'))target.closest('dialog').close();
+  if(target.hasAttribute('data-go')){
+    if(indexDialog.open)indexDialog.close();
+    go(Number(target.dataset.go));
+  }
+  if(target.hasAttribute('data-demo-jump'))go(demoIndex);
+  if(target.hasAttribute('data-stop'))showStop(Number(target.dataset.stop));
+  if(target.hasAttribute('data-zoom')){
+    const zoomImage=document.querySelector('#zoom-image');
+    zoomImage.src=images[target.dataset.zoom];
+    zoomImage.alt=target.querySelector('img').alt;
+    document.querySelector('#zoom-title').textContent=zoomImage.alt;
+    zoomDialog.showModal();
+  }
+});
+document.querySelectorAll('dialog').forEach(dialog=>{
+  dialog.addEventListener('click',event=>{if(event.target===dialog){
+    const r=dialog.getBoundingClientRect();
+    if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();
+  }});
+});
+document.addEventListener('keydown',event=>{
+  if(document.querySelector('dialog[open]')||event.altKey||event.ctrlKey||event.metaKey||event.target.closest('input, textarea, select, [contenteditable], #simulator'))return;
+  if(event.key==='ArrowRight'||event.key==='PageDown'){event.preventDefault();go(current+1)}
+  if(event.key==='ArrowLeft'||event.key==='PageUp'){event.preventDefault();go(current-1)}
+  if(event.key==='Home'){event.preventDefault();go(0)}
+  if(event.key==='End'){event.preventDefault();go(scenes.length-1)}
+});
+if(!document.fullscreenEnabled)full.hidden=true;
+full.addEventListener('click',async()=>{
+  try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
+  catch{full.textContent='Pantalla completa no disponible'}
+});
+document.addEventListener('fullscreenchange',()=>{full.textContent=document.fullscreenElement?'Salir de pantalla completa':'Pantalla completa'});
+render(fromHash());
+</script>
+</body>
+</html>
